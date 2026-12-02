@@ -18,6 +18,6 @@ checks:
     run: sh ci/lint.sh
 
   build:                                 # the Dockerfile builds, as a deploy builds it (build only: no push, no run)
-    image: docker:29.9.2-cli@sha256:5e6baf67325a79f64ed3bed6863954d5e05d0f3d4e57cbdb14809346814bbfdb
+    image: docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25
     run: sh ci/build.sh
     docker: true                         # docker build, on the CI engine
