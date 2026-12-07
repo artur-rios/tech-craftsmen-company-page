@@ -20,9 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tech Craftsmen | Custom Software, Cloud & DevOps",
+  title: "Tech Craftsmen Company | Custom Software, Cloud & DevOps",
   description:
-    "Tech Craftsmen delivers custom software development, cloud consulting, and DevOps solutions. We craft reliable digital products with precision and care.",
+    "Tech Craftsmen Company delivers custom software development, cloud consulting, and DevOps solutions. We craft reliable digital products with precision and care.",
 };
 
 export default function RootLayout({

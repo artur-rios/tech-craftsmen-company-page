@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { COMPANY } from "@/lib/data/company";
-import { TEAM_MEMBERS } from "@/lib/data/team";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { TeamMemberCard } from "@/components/sections/team-member-card";
 
 export const metadata: Metadata = {
-  title: "About | Tech Craftsmen",
-  description: "Learn about Tech Craftsmen — our story, mission, and the team behind the craft.",
+  title: `About | ${COMPANY.name}`,
+  description: `Learn about ${COMPANY.name}: our story and our mission.`,
 };
 
 export default function AboutPage() {
@@ -86,32 +84,6 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2
-              className="text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Meet the Team
-            </h2>
-            <p className="mt-4 text-foreground-muted">
-              Experienced engineers who take pride in their work.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM_MEMBERS.map((member) => (
-              <TeamMemberCard
-                key={member.id}
-                name={member.name}
-                role={member.role}
-                bio={member.bio}
-              />
-            ))}
           </div>
         </Container>
       </Section>

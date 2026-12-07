@@ -7,7 +7,7 @@ import { CTABanner } from "@/components/sections/cta-banner";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Services | Tech Craftsmen",
+  title: "Services | Tech Craftsmen Company",
   description:
     "Custom software development, cloud consulting, and DevOps services tailored to your business needs.",
 };

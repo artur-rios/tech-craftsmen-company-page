@@ -1,21 +1,15 @@
-# The company page: a Next.js site exported as static files (`output: 'export'`), built in a pinned Node image and
-# served by static-web-server.
+# The company page: built in a pinned Node image and run by `node server.js` (Next's standalone output, the same
+# server `next start` runs) as the image's non-root `node` user, on port 8080. A server rather than a static export
+# because the contact form's route (src/app/api/contact) hands messages to Hermes. As personal-page's Dockerfile.
 #
-# The build arguments are the stack file's (templates/stacks/site.yml), which scripts/deploy.sh feeds:
-#   PUBLIC_PATH      where under the host the site lives (/name), empty for the host's root. next.config.ts reads
-#                    it as process.env.PUBLIC_PATH for `basePath`, and the files are put
-#                    under it, since the proxy does not strip it.
-#   GIT_COMMIT, YGG_ENVIRONMENT   the commit and the environment this image is built for. They replace
-#                    VERCEL_GIT_COMMIT_SHA and VERCEL_ENV: the code reads process.env.NEXT_PUBLIC_GIT_COMMIT and
-#                    NEXT_PUBLIC_YGG_ENVIRONMENT (inlined into the pages and the bundle at build time), and
-#                    next.config.ts sees GIT_COMMIT and YGG_ENVIRONMENT. Public values: never pass a secret as a
-#                    build argument.
-# PUBLIC_HOST (the stack passes it too) is not used here, and an unused build argument is not an error.
+# The build arguments are the stack file's (yggdrasil's stacks/tech-craftsmen-company-page.yml), which
+# scripts/deploy.sh feeds:
+#   GIT_COMMIT, YGG_ENVIRONMENT   the commit and the environment this image is built for, as image labels. Public
+#                    values: never pass a secret as a build argument.
+# PUBLIC_HOST and PUBLIC_PATH (the stack passes them too) are not used: the site is served at its host's root, and an
+# unused build argument is not an error.
 #
-# The repository needs a package-lock.json (`npm ci`), `output: 'export'` and `trailingSlash: true` in
-# next.config.ts (a page is about/index.html, which the server finds for /about/; without it the export has
-# about.html next to an about/ directory, and the server redirects /about to a directory with no index.html) and
-# a `build` script that runs `next build`. The output is out/.
+# The contact form's settings (README.md, "Contact form") are read when the container runs, from the stack's env file.
 FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 
 WORKDIR /app
@@ -23,38 +17,30 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-ARG PUBLIC_PATH=
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN mkdir -p public && npm run build
+
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+
 ARG GIT_COMMIT=
 ARG YGG_ENVIRONMENT=
-ENV NEXT_TELEMETRY_DISABLED=1 \
-    PUBLIC_PATH=${PUBLIC_PATH} \
-    GIT_COMMIT=${GIT_COMMIT} \
-    YGG_ENVIRONMENT=${YGG_ENVIRONMENT} \
-    NEXT_PUBLIC_GIT_COMMIT=${GIT_COMMIT} \
-    NEXT_PUBLIC_YGG_ENVIRONMENT=${YGG_ENVIRONMENT}
-RUN npm run build
+# HOSTNAME: Docker sets it to the container's id, which Next would then listen on; 0.0.0.0 is every interface.
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=8080 \
+    HOSTNAME=0.0.0.0
 
-FROM joseluisq/static-web-server:2.44.3@sha256:ccf2d666ffe5f8ef2ec96bc40f07757605998c04b78f7d8fdb98a584dd4f5717
-
-# Declared again: an argument lives in the stage that declares it.
-ARG PUBLIC_PATH=
-ARG GIT_COMMIT=
-ARG YGG_ENVIRONMENT=
-
-# The server has no shell, so nothing is run here: the export is copied under its path, and /healthz is a file of
-# its own at the root. Port 8080, a numeric non-root user.
-COPY --from=build /app/out/ /public${PUBLIC_PATH}/
-COPY <<EOF /public/healthz
-ok
-EOF
-
-# The export has about/index.html for /about/ and 404.html for an address the site does not have.
-ENV SERVER_PORT=8080 \
-    SERVER_ROOT=/public \
-    SERVER_ERROR_PAGE_404=/public${PUBLIC_PATH}/404.html
+WORKDIR /app
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
 
 LABEL org.opencontainers.image.revision="${GIT_COMMIT}" \
       yggdrasil.built-for="${YGG_ENVIRONMENT}"
 
-USER 65532:65532
+USER node
 EXPOSE 8080
+# wget is busybox's, in the image; --spider asks without downloading. start-period gives Next time to boot.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1:8080/healthz || exit 1
+CMD ["node", "server.js"]

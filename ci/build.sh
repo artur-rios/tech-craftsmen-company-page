@@ -2,8 +2,8 @@
 # The `build` check: the Dockerfile builds the image a deploy builds, with the build arguments the stack passes
 # (yggdrasil's stacks/tech-craftsmen-company-page.yml): the site's address (www.techcraftsmen.net, at its root; the
 # Dockerfile does not use the host), the environment (production, what the release pull request deploys) and the
-# commit. `next build` runs inside it, the static export included. Build only, no push and no run: the point is that
-# the image can still be produced.
+# commit. `next build` runs inside it, the standalone server included. Build only, no push and no run: the point is
+# that the image can still be produced.
 #
 # yggdrasil.yml runs it in the pinned Docker CLI image (Alpine: no bash, so this is POSIX sh) with the CI engine's
 # socket, from the repository's root. By hand, with your own engine:

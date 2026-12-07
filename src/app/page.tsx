@@ -4,7 +4,6 @@ import { Section } from "@/components/layout/section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ServiceCard } from "@/components/sections/service-card";
 import { FeatureList } from "@/components/sections/feature-list";
-import { Testimonials } from "@/components/sections/testimonials";
 import { CTABanner } from "@/components/sections/cta-banner";
 
 export default function HomePage() {
@@ -56,25 +55,6 @@ export default function HomePage() {
           </div>
           <div className="mt-12">
             <FeatureList />
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="bg-background-secondary">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2
-              className="text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              What Our Clients Say
-            </h2>
-            <p className="mt-4 text-foreground-muted">
-              Trusted by teams who value quality and reliability.
-            </p>
-          </div>
-          <div className="mt-12">
-            <Testimonials />
           </div>
         </Container>
       </Section>
