@@ -1,51 +1,48 @@
 import { ExternalLink, Package } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import type { SaasProject } from "@/lib/data/saas";
 
-export function SaasCard({ name, description, href, comingSoon }: SaasProject) {
+interface SaasCardProps {
+  name: string;
+  description: string;
+  href?: string;
+  comingSoon: boolean;
+  comingSoonLabel: string;
+  visitLabel: string;
+}
+
+export function SaasCard({
+  name,
+  description,
+  href,
+  comingSoon,
+  comingSoonLabel,
+  visitLabel,
+}: SaasCardProps) {
   return (
-    <Card className="h-full border-border bg-background">
-      <CardHeader>
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
-            <Package size={24} />
-          </div>
-          {comingSoon && (
-            <Badge variant="outline" className="border-accent/30 text-accent">
-              Coming soon
-            </Badge>
-          )}
+    <div className="flex h-full flex-col border border-dashed border-border bg-background p-6">
+      <div className="flex items-center justify-between">
+        <div className="flex size-11 items-center justify-center border border-border text-foreground">
+          <Package size={20} />
         </div>
-        <CardTitle
-          className="text-lg"
-          style={{ fontFamily: "var(--font-heading)" }}
-        >
-          {name}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <CardDescription className="text-foreground-muted">
-          {description}
-        </CardDescription>
-        {href && (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1 text-sm text-accent hover:underline"
-          >
-            Visit {name}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+        {comingSoon && (
+          <Badge variant="outline" className="tracking-[0.12em] uppercase">
+            {comingSoonLabel}
+          </Badge>
         )}
-      </CardContent>
-    </Card>
+      </div>
+      <h3 className="mt-6 font-heading text-lg font-bold">{name}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{description}</p>
+      {href && (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          {visitLabel}
+          <ExternalLink className="size-3.5" />
+        </a>
+      )}
+    </div>
   );
 }

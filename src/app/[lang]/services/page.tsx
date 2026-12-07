@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
 import { SERVICES } from "@/lib/data/services";
+import { COMPANY } from "@/lib/data/company";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { pageMetadata } from "@/i18n/metadata";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/sections/section-heading";
 import { ServiceDetail } from "@/components/sections/service-detail";
 import { CTABanner } from "@/components/sections/cta-banner";
 import { Separator } from "@/components/ui/separator";
 
-export const metadata: Metadata = {
-  title: "Services | Tech Craftsmen Company",
-  description:
-    "Custom software development, cloud consulting, DevOps and software projects on demand, tailored to your business needs.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
 
-export default function ServicesPage() {
+  return pageMetadata(
+    await getLocale(),
+    "/services",
+    `${dict.meta.servicesTitle} | ${COMPANY.name}`,
+    dict.meta.servicesDescription,
+  );
+}
+
+export default async function ServicesPage() {
+  const locale = await getLocale();
+  const dict = await getDictionary();
+
   return (
     <>
       <Section>
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h1
-              className="text-4xl font-bold tracking-tight sm:text-5xl"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Our Services
-            </h1>
-            <p className="mt-4 text-lg text-foreground-muted">
-              End-to-end technology services — from concept to production, and
-              everything in between.
-            </p>
-          </div>
+          <SectionHeading as="h1" title={dict.services.title} description={dict.services.description} />
         </Container>
       </Section>
 
@@ -40,11 +41,10 @@ export default function ServicesPage() {
                 {index > 0 && <Separator className="mb-12" />}
                 <ServiceDetail
                   id={service.id}
-                  title={service.title}
-                  description={service.description}
                   icon={service.icon}
-                  details={service.details}
                   technologies={service.technologies}
+                  whatWeOfferLabel={dict.services.whatWeOffer}
+                  {...dict.services.items[service.id]}
                 />
               </div>
             ))}
@@ -52,7 +52,7 @@ export default function ServicesPage() {
         </Container>
       </Section>
 
-      <CTABanner />
+      <CTABanner locale={locale} text={dict.cta} />
     </>
   );
 }

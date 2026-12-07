@@ -1,40 +1,20 @@
-import { CheckCircle2 } from "lucide-react";
-
 interface Feature {
   title: string;
   description: string;
 }
 
-const FEATURES: Feature[] = [
-  {
-    title: "Engineering Craftsmanship",
-    description:
-      "We treat every project as a craft. Clean code, thorough testing, and thoughtful architecture are non-negotiable.",
-  },
-  {
-    title: "Client Partnership",
-    description:
-      "We embed ourselves in your team. Clear communication, transparency, and shared ownership of outcomes.",
-  },
-  {
-    title: "Pragmatic Approach",
-    description:
-      "We pick the right tool for the job. No hype-driven development — just solutions that work in the real world.",
-  },
-];
-
-export function FeatureList() {
+export function FeatureList({ features }: { features: Feature[] }) {
   return (
-    <div className="grid gap-8 md:grid-cols-3">
-      {FEATURES.map((feature) => (
-        <div key={feature.title} className="flex gap-4">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-          <div>
-            <h3 className="text-base font-semibold">{feature.title}</h3>
-            <p className="mt-2 text-sm text-foreground-muted">
-              {feature.description}
-            </p>
-          </div>
+    <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+      {features.map((feature, index) => (
+        <div key={feature.title} className="bg-background-secondary p-8">
+          <p className="font-heading text-sm font-bold text-foreground-muted">
+            {String(index + 1).padStart(2, "0")}
+          </p>
+          <h3 className="mt-3 text-base font-semibold">{feature.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+            {feature.description}
+          </p>
         </div>
       ))}
     </div>

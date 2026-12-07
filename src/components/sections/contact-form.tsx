@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -17,15 +17,23 @@ import {
 import { TurnstileWidget } from "@/components/sections/turnstile-widget";
 import {
   type ContactStatus,
-  contactFieldsSchema,
+  createContactFieldsSchema,
 } from "@/lib/contact/schema";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+
+type FormText = Dictionary["form"];
 
 /** The fields, and the honeypot a person never sees: a bot that fills it in is answered as if it were sent. */
-const formSchema = contactFieldsSchema.extend({ website: z.string() });
+function createFormSchema(messages: FormText["errors"]) {
+  return createContactFieldsSchema(messages).extend({ website: z.string() });
+}
 
-type FormValues = z.infer<typeof formSchema>;
+type FormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 interface ContactFormProps {
+  locale: Locale;
+  text: FormText;
   /** Absent until the environment is configured, when the form gives way to the address. */
   siteKey?: string;
   /** Where to write when the form cannot send. */
@@ -35,28 +43,26 @@ interface ContactFormProps {
 type Outcome = ContactStatus | "idle";
 
 function Fallback({
+  text,
   ownerEmail,
   failed,
 }: {
+  text: FormText;
   ownerEmail?: string;
   failed: boolean;
 }) {
   if (!ownerEmail) {
     return (
       <p className="text-sm text-foreground-muted" role="status">
-        {failed
-          ? "The message could not be sent. Please try again later."
-          : "The contact form is not available right now. Please try again later."}
+        {failed ? text.failed : text.unavailable}
       </p>
     );
   }
 
   return (
     <p className="text-sm text-foreground-muted" role="status">
-      {failed
-        ? "The message could not be sent from here. Please write to "
-        : "Write to us at "}
-      <a className="text-accent underline" href={`mailto:${ownerEmail}`}>
+      {failed ? text.failedWriteTo : text.writeTo}
+      <a className="font-medium text-foreground underline" href={`mailto:${ownerEmail}`}>
         {ownerEmail}
       </a>
       .
@@ -64,7 +70,8 @@ function Fallback({
   );
 }
 
-export function ContactForm({ siteKey, ownerEmail }: ContactFormProps) {
+export function ContactForm({ locale, text, siteKey, ownerEmail }: ContactFormProps) {
+  const formSchema = useMemo(() => createFormSchema(text.errors), [text.errors]);
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const [token, setToken] = useState("");
   const [widgetFailed, setWidgetFailed] = useState(false);
@@ -121,29 +128,29 @@ export function ContactForm({ siteKey, ownerEmail }: ContactFormProps) {
   }
 
   if (!siteKey) {
-    return <Fallback ownerEmail={ownerEmail} failed={false} />;
+    return <Fallback text={text} ownerEmail={ownerEmail} failed={false} />;
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <Field>
-          <FieldLabel htmlFor="name">Name</FieldLabel>
+          <FieldLabel htmlFor="name">{text.name}</FieldLabel>
           <Input
             id="name"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder={text.namePlaceholder}
             {...register("name")}
           />
           <FieldError errors={[errors.name]} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
+          <FieldLabel htmlFor="email">{text.email}</FieldLabel>
           <Input
             id="email"
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder={text.emailPlaceholder}
             {...register("email")}
           />
           <FieldError errors={[errors.email]} />
@@ -151,27 +158,26 @@ export function ContactForm({ siteKey, ownerEmail }: ContactFormProps) {
       </div>
 
       <Field>
-        <FieldLabel htmlFor="company">Company (optional)</FieldLabel>
+        <FieldLabel htmlFor="company">{text.company}</FieldLabel>
         <Input
           id="company"
           autoComplete="organization"
-          placeholder="Your company"
+          placeholder={text.companyPlaceholder}
           {...register("company")}
         />
         <FieldError errors={[errors.company]} />
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="message">Message</FieldLabel>
+        <FieldLabel htmlFor="message">{text.message}</FieldLabel>
         <Textarea
           id="message"
-          placeholder="Tell us about your project..."
+          placeholder={text.messagePlaceholder}
           className="min-h-[140px]"
           {...register("message")}
         />
         <FieldDescription>
-          Your message is sent to us by email, and our reply goes to the
-          address you give.
+          {text.messageDescription}
         </FieldDescription>
         <FieldError errors={[errors.message]} />
       </Field>
@@ -190,6 +196,7 @@ export function ContactForm({ siteKey, ownerEmail }: ContactFormProps) {
 
       <TurnstileWidget
         siteKey={siteKey}
+        language={locale}
         onToken={receiveToken}
         onFailure={() => setWidgetFailed(true)}
         resetKey={resetKey}
@@ -202,27 +209,26 @@ export function ContactForm({ siteKey, ownerEmail }: ContactFormProps) {
         disabled={!token || isSubmitting}
       >
         <Send className="mr-2 h-4 w-4" />
-        {isSubmitting ? "Sending..." : "Send Message"}
+        {isSubmitting ? text.sending : text.send}
       </Button>
 
       {outcome === "sent" && (
-        <p className="text-sm text-accent" role="status">
-          Your message has been sent. Thank you, we&apos;ll get back to you
-          soon.
+        <p className="text-sm font-medium" role="status">
+          {text.sent}
         </p>
       )}
       {(outcome === "invalid" || outcome === "too-large") && (
         <p className="text-sm text-destructive" role="alert">
-          Please check the fields and try again.
+          {text.invalid}
         </p>
       )}
       {outcome === "rejected" && (
         <p className="text-sm text-destructive" role="alert">
-          The verification failed. Please try again.
+          {text.rejected}
         </p>
       )}
       {(outcome === "unavailable" || widgetFailed) && (
-        <Fallback ownerEmail={ownerEmail} failed />
+        <Fallback text={text} ownerEmail={ownerEmail} failed />
       )}
     </form>
   );

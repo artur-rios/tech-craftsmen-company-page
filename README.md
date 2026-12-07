@@ -14,7 +14,7 @@ npm ci
 npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
-npm test           # vitest: the contact form's route
+npm test           # vitest: the contact route, the locales and the dictionaries
 npm run build      # the server, in .next/standalone
 ```
 
@@ -50,13 +50,37 @@ Without `TURNSTILE_SITE_KEY` the page shows `CONTACT_OWNER_EMAIL` instead of the
 the address too. Hermes needs a client for the site whose recipient policy is `fixed` and lists only
 `CONTACT_OWNER_EMAIL`.
 
+## Languages
+
+English is the default, at the plain addresses (`/services`); Brazilian Portuguese has the same pages under `/pt-br`
+(`/pt-br/services`), and the header links each page to its other language. The pages are in `src/app/[lang]`:
+`src/proxy.ts` serves an English address from `/en/...` without changing it and redirects `/en/...` to the plain
+address, so each page has one. An address that is no page gets `src/app/global-not-found.tsx`, which says so in both
+languages.
+
+Every text is in `src/i18n/dictionaries`: `en.ts`, and `pt-br.ts` with the same keys (its type is English's, so a text
+missing from it fails the type check, and `dictionaries.test.ts` checks the arrays and placeholders too).
+
+## Themes and visual identity
+
+The site is black and white, with a light and a dark theme. It follows the visitor's system until they choose one
+with the header's toggle, which the browser remembers. The colours are in `src/app/globals.css`.
+
+`visual-identity/` holds the brand: the (T) mark, its sizes and the lockups. The wordmark is Source Serif 4 Bold at
+optical size 14 and "COMPANY" is Inter Semibold, which the site uses for its headings and text. The header's logo
+(`src/components/brand/logo.tsx`) sets the lockup in those fonts, and the icons in `public/brand/` and
+`src/app/favicon.ico` are copies of `visual-identity/2-sizes/`.
+
 ## Editing content
 
-- **Services**: `src/lib/data/services.ts` (the home page's cards and the services page).
-- **SaaS products**: `src/lib/data/saas.ts`. Each starts as a "Coming soon" placeholder: give it a `name`, a
-  `description` and, once it is live, an `href`, and set `comingSoon` to `false`.
-- **People**: `src/lib/data/people.ts`, with the photos in `public/people/` (already sized: they are not optimized
-  at run time).
+Text goes in both dictionaries (`src/i18n/dictionaries/en.ts` and `pt-br.ts`); the data files hold what is the same in
+every language, under the same ids.
+
+- **Services**: `src/lib/data/services.ts` (icons and technologies), their text under `services.items`.
+- **SaaS products**: `src/lib/data/saas.ts`, their names and descriptions under `saas.projects`. Each starts as a
+  "Coming soon" placeholder: write its text and, once it is live, give it an `href` and set `comingSoon` to `false`.
+- **People**: `src/lib/data/people.ts`, their roles and bios under `about.people`, with the photos in
+  `public/people/` (already sized: they are not optimized at run time).
 
 ## Release
 

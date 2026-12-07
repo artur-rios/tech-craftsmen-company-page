@@ -1,4 +1,6 @@
 import * as z from "zod";
+import { format } from "@/i18n/dictionaries";
+import { en, type Dictionary } from "@/i18n/dictionaries/en";
 
 /** Hermes's own limits (its FR-EM-06 and FR-EM-07): what reaches it must fit. */
 export const HERMES_MAX_SUBJECT_LENGTH = 200;
@@ -20,30 +22,40 @@ export const MAX_MESSAGE_LENGTH = 9_000;
 /** One line: a line break in the name could add a header to the message. */
 const oneLine = /^[^\r\n]*$/;
 
-/** The fields the form fills in, shared by the form and the route so both refuse the same things. */
-export const contactFieldsSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(MIN_NAME_LENGTH, `Name must be at least ${MIN_NAME_LENGTH} characters`)
-    .max(MAX_NAME_LENGTH, `Use at most ${MAX_NAME_LENGTH} characters`)
-    .regex(oneLine, "Use a single line"),
-  email: z.email("Please enter a valid email address"),
-  company: z
-    .string()
-    .trim()
-    .max(MAX_COMPANY_LENGTH, `Use at most ${MAX_COMPANY_LENGTH} characters`)
-    .regex(oneLine, "Use a single line")
-    .optional(),
-  message: z
-    .string()
-    .trim()
-    .min(
-      MIN_MESSAGE_LENGTH,
-      `Message must be at least ${MIN_MESSAGE_LENGTH} characters`,
-    )
-    .max(MAX_MESSAGE_LENGTH, `Use at most ${MAX_MESSAGE_LENGTH} characters`),
-});
+/** The validation messages, with {min} and {max} placeholders: the form passes its language's (form.errors). */
+export type ContactFieldMessages = Dictionary["form"]["errors"];
+
+/**
+ * The fields the form fills in, shared by the form and the route so both refuse the same things. Only the messages
+ * differ: the form shows them in the visitor's language, and the route answers with a status, not a message.
+ */
+export function createContactFieldsSchema(messages: ContactFieldMessages) {
+  const tooLong = (max: number) => format(messages.tooLong, { max });
+
+  return z.object({
+    name: z
+      .string()
+      .trim()
+      .min(MIN_NAME_LENGTH, format(messages.nameTooShort, { min: MIN_NAME_LENGTH }))
+      .max(MAX_NAME_LENGTH, tooLong(MAX_NAME_LENGTH))
+      .regex(oneLine, messages.oneLine),
+    email: z.email(messages.email),
+    company: z
+      .string()
+      .trim()
+      .max(MAX_COMPANY_LENGTH, tooLong(MAX_COMPANY_LENGTH))
+      .regex(oneLine, messages.oneLine)
+      .optional(),
+    message: z
+      .string()
+      .trim()
+      .min(MIN_MESSAGE_LENGTH, format(messages.messageTooShort, { min: MIN_MESSAGE_LENGTH }))
+      .max(MAX_MESSAGE_LENGTH, tooLong(MAX_MESSAGE_LENGTH)),
+  });
+}
+
+/** The route's schema, with the English messages. */
+export const contactFieldsSchema = createContactFieldsSchema(en.form.errors);
 
 export type ContactFields = z.infer<typeof contactFieldsSchema>;
 

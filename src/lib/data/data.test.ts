@@ -43,6 +43,7 @@ describe("people", () => {
   it("given the people, when listed, then the company is Artur Rios's initiative", () => {
     expect(PEOPLE).toHaveLength(1);
     expect(PEOPLE[0].name).toBe("Artur Rios");
+    expect(PEOPLE[0].id).toBe("artur-rios");
     expect(PEOPLE[0].website).toBe("https://www.artur-rios.tech");
   });
 
