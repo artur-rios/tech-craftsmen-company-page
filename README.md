@@ -50,6 +50,14 @@ Without `TURNSTILE_SITE_KEY` the page shows `CONTACT_OWNER_EMAIL` instead of the
 the address too. Hermes needs a client for the site whose recipient policy is `fixed` and lists only
 `CONTACT_OWNER_EMAIL`.
 
+## Editing content
+
+- **Services**: `src/lib/data/services.ts` (the home page's cards and the services page).
+- **SaaS products**: `src/lib/data/saas.ts`. Each starts as a "Coming soon" placeholder: give it a `name`, a
+  `description` and, once it is live, an `href`, and set `comingSoon` to `false`.
+- **People**: `src/lib/data/people.ts`, with the photos in `public/people/` (already sized: they are not optimized
+  at run time).
+
 ## Release
 
 The site is served by [yggdrasil](https://git.techcraftsmen.net/artur-rios/yggdrasil) at `www.techcraftsmen.net`

@@ -50,13 +50,15 @@ export function ServiceDetail({
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {technologies.map((tech) => (
-              <Badge key={tech} variant="outline" className="border-accent/30 text-accent">
-                {tech}
-              </Badge>
-            ))}
-          </div>
+          {technologies.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {technologies.map((tech) => (
+                <Badge key={tech} variant="outline" className="border-accent/30 text-accent">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

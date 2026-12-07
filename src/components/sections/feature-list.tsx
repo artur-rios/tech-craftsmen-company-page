@@ -12,11 +12,6 @@ const FEATURES: Feature[] = [
       "We treat every project as a craft. Clean code, thorough testing, and thoughtful architecture are non-negotiable.",
   },
   {
-    title: "Proven Experience",
-    description:
-      "Our team brings decades of combined experience across industries — fintech, healthcare, e-commerce, and more.",
-  },
-  {
     title: "Client Partnership",
     description:
       "We embed ourselves in your team. Clear communication, transparency, and shared ownership of outcomes.",
@@ -30,7 +25,7 @@ const FEATURES: Feature[] = [
 
 export function FeatureList() {
   return (
-    <div className="grid gap-8 sm:grid-cols-2">
+    <div className="grid gap-8 md:grid-cols-3">
       {FEATURES.map((feature) => (
         <div key={feature.title} className="flex gap-4">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />

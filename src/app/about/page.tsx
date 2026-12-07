@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { COMPANY } from "@/lib/data/company";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { PersonCard } from "@/components/sections/person-card";
+import { PEOPLE } from "@/lib/data/people";
 
 export const metadata: Metadata = {
   title: `About | ${COMPANY.name}`,
-  description: `Learn about ${COMPANY.name}: our story and our mission.`,
+  description: `Learn about ${COMPANY.name}: our mission and the people behind it.`,
 };
 
 export default function AboutPage() {
@@ -34,31 +36,6 @@ export default function AboutPage() {
               className="text-2xl font-bold"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Our Story
-            </h2>
-            <div className="mt-6 space-y-4 leading-relaxed text-foreground-muted">
-              <p>
-                {COMPANY.name} was founded on a simple idea: software engineering
-                is a craft, not a commodity. In an industry that often prioritizes
-                speed over quality, we chose a different path.
-              </p>
-              <p>
-                We bring together senior engineers who have shipped products at
-                scale — across startups and Fortune 500 companies — and share a
-                commitment to building things the right way. Every architecture
-                decision is intentional. Every line of code is reviewed.
-              </p>
-              <p>
-                Our clients stay with us because we deliver: reliable systems,
-                clear communication, and a partnership that extends beyond the
-                initial build.
-              </p>
-            </div>
-
-            <h2
-              className="mt-12 text-2xl font-bold"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
               Our Mission
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -83,6 +60,27 @@ export default function AboutPage() {
                   and staying at the forefront of our craft.
                 </p>
               </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="people">
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <h2
+              className="text-2xl font-bold"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              People
+            </h2>
+            <p className="mt-4 leading-relaxed text-foreground-muted">
+              {COMPANY.name} is an initiative by Artur Rios.
+            </p>
+            <div className="mt-8 space-y-12">
+              {PEOPLE.map((person) => (
+                <PersonCard key={person.id} {...person} />
+              ))}
             </div>
           </div>
         </Container>
