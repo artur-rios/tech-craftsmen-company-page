@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { connection } from "next/server";
+import { Mail } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { ContactForm } from "@/components/sections/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact | Tech Craftsmen",
-  description: "Get in touch with Tech Craftsmen. Let's discuss your project.",
+  title: `Contact | ${COMPANY.name}`,
+  description: `Get in touch with ${COMPANY.name}. Let's discuss your project.`,
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  // The Turnstile site key and the address are set per environment when the container runs, and the image is built
+  // once: read them for each request, not when the page is built.
+  await connection();
+
+  const siteKey = process.env.TURNSTILE_SITE_KEY || undefined;
+  const ownerEmail = process.env.CONTACT_OWNER_EMAIL || undefined;
+
   return (
     <>
       <Section>
@@ -40,30 +48,25 @@ export default function ContactPage() {
                 Contact Info
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                Reach out and we&apos;ll get back to you within one business day.
+                Tell us about your project with the form, and we&apos;ll reply
+                to the address you give.
               </p>
-              <div className="mt-8 space-y-4">
-                <div className="flex items-center gap-3 text-sm">
-                  <Mail className="h-5 w-5 text-accent" />
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    className="transition-colors hover:text-accent"
-                  >
-                    {COMPANY.email}
-                  </a>
+              {ownerEmail && (
+                <div className="mt-8 space-y-4">
+                  <div className="flex items-center gap-3 text-sm">
+                    <Mail className="h-5 w-5 text-accent" />
+                    <a
+                      href={`mailto:${ownerEmail}`}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {ownerEmail}
+                    </a>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <Phone className="h-5 w-5 text-accent" />
-                  <span>{COMPANY.phone}</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <MapPin className="h-5 w-5 text-accent" />
-                  <span>{COMPANY.address}</span>
-                </div>
-              </div>
+              )}
             </div>
             <div className="lg:col-span-3">
-              <ContactForm />
+              <ContactForm siteKey={siteKey} ownerEmail={ownerEmail} />
             </div>
           </div>
         </Container>

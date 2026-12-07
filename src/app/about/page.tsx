@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { COMPANY } from "@/lib/data/company";
-import { TEAM_MEMBERS } from "@/lib/data/team";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { TeamMemberCard } from "@/components/sections/team-member-card";
+import { PersonCard } from "@/components/sections/person-card";
+import { PEOPLE } from "@/lib/data/people";
 
 export const metadata: Metadata = {
-  title: "About | Tech Craftsmen",
-  description: "Learn about Tech Craftsmen — our story, mission, and the team behind the craft.",
+  title: `About | ${COMPANY.name}`,
+  description: `Learn about ${COMPANY.name}: our mission and the people behind it.`,
 };
 
 export default function AboutPage() {
@@ -34,31 +34,6 @@ export default function AboutPage() {
           <div className="mx-auto max-w-3xl">
             <h2
               className="text-2xl font-bold"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Our Story
-            </h2>
-            <div className="mt-6 space-y-4 leading-relaxed text-foreground-muted">
-              <p>
-                {COMPANY.name} was founded on a simple idea: software engineering
-                is a craft, not a commodity. In an industry that often prioritizes
-                speed over quality, we chose a different path.
-              </p>
-              <p>
-                We bring together senior engineers who have shipped products at
-                scale — across startups and Fortune 500 companies — and share a
-                commitment to building things the right way. Every architecture
-                decision is intentional. Every line of code is reviewed.
-              </p>
-              <p>
-                Our clients stay with us because we deliver: reliable systems,
-                clear communication, and a partnership that extends beyond the
-                initial build.
-              </p>
-            </div>
-
-            <h2
-              className="mt-12 text-2xl font-bold"
               style={{ fontFamily: "var(--font-heading)" }}
             >
               Our Mission
@@ -90,28 +65,23 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section>
+      <Section id="people">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2
-              className="text-3xl font-bold tracking-tight sm:text-4xl"
+              className="text-2xl font-bold"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Meet the Team
+              People
             </h2>
-            <p className="mt-4 text-foreground-muted">
-              Experienced engineers who take pride in their work.
+            <p className="mt-4 leading-relaxed text-foreground-muted">
+              {COMPANY.name} is an initiative by Artur Rios.
             </p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM_MEMBERS.map((member) => (
-              <TeamMemberCard
-                key={member.id}
-                name={member.name}
-                role={member.role}
-                bio={member.bio}
-              />
-            ))}
+            <div className="mt-8 space-y-12">
+              {PEOPLE.map((person) => (
+                <PersonCard key={person.id} {...person} />
+              ))}
+            </div>
           </div>
         </Container>
       </Section>

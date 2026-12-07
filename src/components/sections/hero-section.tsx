@@ -20,10 +20,10 @@ export function HeroSection() {
             {COMPANY.tagline}
           </p>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground-muted sm:text-lg">
-            We are a team of engineers who treat software as a craft. From custom
-            application development to cloud architecture and DevOps automation,
-            we build systems that are reliable, maintainable, and built to evolve
-            with your business.
+            We treat software as a craft. From custom software that solves your
+            problem to cloud consulting, DevOps and projects on demand, we build
+            systems that are reliable, maintainable, and built to evolve with
+            your business.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Button render={<Link href="/contact" />} size="lg">

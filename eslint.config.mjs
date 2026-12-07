@@ -40,9 +40,6 @@ const eslintConfig = defineConfig([
       "react/prop-types": "off",
       "react/react-in-jsx-scope": "off",
       "react/require-render-return": "off",
-      // react-hooks/immutability is an experimental rule in react-hooks@7 that reports browser API
-      // assignments such as window.location.href (contact-form.tsx) as mutations.
-      "react-hooks/immutability": "off",
     },
   },
 ]);
