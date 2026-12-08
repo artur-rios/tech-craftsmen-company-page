@@ -1,38 +1,30 @@
 import Link from "next/link";
-import { Code2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { SERVICE_ICON_MAP } from "@/lib/icon-map";
 
 interface ServiceCardProps {
   title: string;
   description: string;
   icon: string;
-  id: string;
+  href: string;
 }
 
-export function ServiceCard({ title, description, icon, id }: ServiceCardProps) {
+export function ServiceCard({ title, description, icon, href }: ServiceCardProps) {
   const Icon = SERVICE_ICON_MAP[icon] || Code2;
 
   return (
-    <Link href={`/services#${id}`}>
-      <Card className="group h-full border-border bg-background-secondary transition-colors hover:border-accent/40">
-        <CardHeader>
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
-            <Icon size={24} />
-          </div>
-          <CardTitle
-            className="text-lg transition-colors group-hover:text-accent"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            {title}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <CardDescription className="text-foreground-muted">
-            {description}
-          </CardDescription>
-        </CardContent>
-      </Card>
+    <Link
+      href={href}
+      className="group flex h-full flex-col border border-border bg-background p-6 transition-colors hover:border-foreground"
+    >
+      <div className="flex items-start justify-between">
+        <div className="flex size-11 items-center justify-center border border-border text-foreground transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+          <Icon size={20} />
+        </div>
+        <ArrowUpRight className="size-4 text-foreground-muted transition-colors group-hover:text-foreground" />
+      </div>
+      <h3 className="mt-6 font-heading text-lg leading-snug font-bold">{title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{description}</p>
     </Link>
   );
 }

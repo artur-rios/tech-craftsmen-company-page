@@ -1,65 +1,43 @@
-import { Code2, Cloud, GitFork } from "lucide-react";
+import type { Dictionary } from "@/i18n/dictionaries";
 
-export const SERVICES = [
+export type ServiceId = keyof Dictionary["services"]["items"];
+
+export interface Service {
+  /** Its anchor on the services page, and its text's key in the dictionaries (services.items). */
+  id: ServiceId;
+  icon: string;
+  technologies: string[];
+}
+
+/** The services, in the order they are shown. Their text is in src/i18n/dictionaries. */
+export const SERVICES: Service[] = [
   {
     id: "custom-software",
-    title: "Custom Software Development",
-    description:
-      "We build tailored software solutions that solve real business problems — from web applications to backend systems, APIs, and integrations.",
     icon: "Code2",
-    details: [
-      "Full-stack web application development",
-      "API design and system integrations",
-      "Legacy system modernization",
-      "Performance optimization and scaling",
-      "Technology consulting and architecture",
-    ],
     technologies: [
-      "React",
-      "Next.js",
-      "Node.js",
+      ".NET",
+      "C#",
       "TypeScript",
-      "Python",
+      "React",
+      "Angular",
+      "Next.js",
+      "Flutter",
       "PostgreSQL",
-      "Docker",
     ],
   },
   {
     id: "cloud-consulting",
-    title: "Cloud Consulting",
-    description:
-      "We help you navigate the cloud landscape — designing, migrating, and optimizing infrastructure on AWS, Azure, or GCP.",
     icon: "Cloud",
-    details: [
-      "Cloud strategy and architecture design",
-      "Migration planning and execution",
-      "Cost optimization and governance",
-      "Multi-cloud and hybrid setups",
-      "Disaster recovery and high availability",
-    ],
-    technologies: ["AWS", "Azure", "GCP", "Terraform", "Kubernetes"],
+    technologies: ["AWS", "Azure", "Docker", "PostgreSQL", "Redis"],
   },
   {
     id: "devops",
-    title: "DevOps",
-    description:
-      "We streamline your delivery pipeline — automating builds, tests, deployments, and monitoring for faster, more reliable releases.",
     icon: "GitFork",
-    details: [
-      "CI/CD pipeline setup and optimization",
-      "Infrastructure as Code (IaC)",
-      "Containerization and orchestration",
-      "Monitoring, logging, and alerting",
-      "Security and compliance automation",
-    ],
-    technologies: [
-      "GitHub Actions",
-      "Jenkins",
-      "Terraform",
-      "Docker",
-      "Kubernetes",
-      "Prometheus",
-      "Grafana",
-    ],
+    technologies: ["Jenkins", "Azure DevOps", "Docker", "Traefik", "Linux"],
+  },
+  {
+    id: "on-demand-projects",
+    icon: "FolderKanban",
+    technologies: [],
   },
 ];

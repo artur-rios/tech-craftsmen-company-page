@@ -1,38 +1,56 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
+import { localizedHref, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { Container } from "@/components/layout/container";
+import { Mark } from "@/components/brand/mark";
 import { Button } from "@/components/ui/button";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  locale: Locale;
+  text: Dictionary["hero"];
+}
+
+export function HeroSection({ locale, text }: HeroSectionProps) {
   return (
-    <section className="relative flex min-h-[80vh] items-center">
-      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
-      <Container className="relative z-10">
-        <div className="mx-auto max-w-3xl">
-          <h1
-            className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            {COMPANY.name}
-          </h1>
-          <p className="mt-4 text-lg text-accent sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
-            {COMPANY.tagline}
-          </p>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground-muted sm:text-lg">
-            We are a team of engineers who treat software as a craft. From custom
-            application development to cloud architecture and DevOps automation,
-            we build systems that are reliable, maintainable, and built to evolve
-            with your business.
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button render={<Link href="/contact" />} size="lg">
-              Get in Touch
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button render={<Link href="/services" />} variant="outline" size="lg">
-              Our Services
-            </Button>
+    <section className="relative overflow-hidden border-b border-border">
+      {/* A fine grid, as on a drafting table: the craft the name speaks of. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] opacity-60"
+      />
+      <Container className="relative">
+        <div className="grid min-h-[78vh] items-center gap-12 py-20 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.32em] text-foreground-muted uppercase">
+              {COMPANY.name}
+            </p>
+            <h1 className="mt-6 font-heading text-4xl leading-[1.1] font-bold tracking-[-0.01em] sm:text-5xl lg:text-6xl">
+              {text.tagline}
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-foreground-muted sm:text-lg">
+              {text.body}
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Button render={<Link href={localizedHref(locale, "/contact")} />} size="lg">
+                {text.primary}
+                <ArrowRight className="ml-1 size-4" />
+              </Button>
+              <Button
+                render={<Link href={localizedHref(locale, "/services")} />}
+                variant="outline"
+                size="lg"
+              >
+                {text.secondary}
+              </Button>
+            </div>
+          </div>
+
+          <div aria-hidden="true" className="hidden justify-center lg:flex">
+            <div className="flex aspect-square w-full max-w-sm items-center justify-center border border-foreground bg-background">
+              <Mark className="w-3/5" />
+            </div>
           </div>
         </div>
       </Container>
