@@ -40,14 +40,13 @@ export function Footer() {
           <div>
             <h3 className="mb-4 text-sm font-semibold">Contact</h3>
             <div className="flex flex-col gap-2 text-sm text-foreground-muted">
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="transition-colors hover:text-accent"
+              <p>Have a project in mind? Tell us about it.</p>
+              <Link
+                href="/contact"
+                className="text-accent transition-colors hover:underline"
               >
-                {COMPANY.email}
-              </a>
-              <span>{COMPANY.phone}</span>
-              <span>{COMPANY.address}</span>
+                Send us a message
+              </Link>
             </div>
           </div>
         </div>

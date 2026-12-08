@@ -11,9 +11,7 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 
 export function Header() {
-  const pathname = usePathname();
-  // trailingSlash: true makes usePathname() return /about/, the nav hrefs have none.
-  const currentPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const currentPath = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
