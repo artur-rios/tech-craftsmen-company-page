@@ -1,28 +1,55 @@
 @import "tailwindcss";
 
+/* The theme is a class on <html>, set before the first paint by src/components/theme/theme-script.tsx: the visitor's
+   choice if they made one, else their system's. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Black and white, from the visual identity (visual-identity/): its black is #111111, its white #FFFFFF. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-secondary: #f5f5f5;
+  --foreground: #111111;
+  --foreground-muted: #555555;
+  --border: #e2e2e2;
+  --card: #ffffff;
+  --destructive: #b91c1c;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #111111;
+  --background-secondary: #191919;
+  --foreground: #ffffff;
+  --foreground-muted: #a6a6a6;
+  --border: #2c2c2c;
+  --card: #151515;
+  --destructive: #f87171;
+}
+
 @theme inline {
-  --color-background: #1a1a1a;
-  --color-background-secondary: #262626;
-  --color-foreground: #f5f0eb;
-  --color-foreground-muted: #a39e96;
-  --color-primary: #c68e3c;
-  --color-primary-foreground: #1a1a1a;
-  --color-secondary: #2a2a2a;
-  --color-secondary-foreground: #f5f0eb;
-  --color-accent: #c68e3c;
-  --color-accent-hover: #b87333;
-  --color-card: #262626;
-  --color-card-foreground: #f5f0eb;
-  --color-border: #3d3a35;
-  --color-input: #1a1a1a;
-  --color-ring: #c68e3c;
-  --color-destructive: #dc2626;
-  --color-muted: #2a2a2a;
-  --color-muted-foreground: #a39e96;
-  --font-heading: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --radius: 0.5rem;
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  /* No colour accent: the brand is monochrome, so what stands out is the foreground itself. */
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--background-secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-muted: var(--background-secondary);
+  --color-muted-foreground: var(--foreground-muted);
+  /* The identity's typefaces: Source Serif 4 for the wordmark and headings, Inter for "COMPANY" and the text. */
+  --font-heading: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.375rem;
 }
 
 * {
@@ -32,5 +59,16 @@
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
 }

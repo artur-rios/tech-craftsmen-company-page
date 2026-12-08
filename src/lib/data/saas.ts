@@ -1,7 +1,10 @@
+import type { Dictionary } from "@/i18n/dictionaries";
+
+export type SaasProjectId = keyof Dictionary["saas"]["projects"];
+
 export interface SaasProject {
-  id: string;
-  name: string;
-  description: string;
+  /** Its text's key in the dictionaries (saas.projects): its name and description in each language. */
+  id: SaasProjectId;
   /** The product's address, once it has one. */
   href?: string;
   /** Shown as "Coming soon" until its details are in. */
@@ -10,22 +13,7 @@ export interface SaasProject {
 
 /** The company's own products. Placeholders until their details are written. */
 export const SAAS_PROJECTS: SaasProject[] = [
-  {
-    id: "saas-1",
-    name: "Product 1",
-    description: "Details coming soon.",
-    comingSoon: true,
-  },
-  {
-    id: "saas-2",
-    name: "Product 2",
-    description: "Details coming soon.",
-    comingSoon: true,
-  },
-  {
-    id: "saas-3",
-    name: "Product 3",
-    description: "Details coming soon.",
-    comingSoon: true,
-  },
+  { id: "saas-1", comingSoon: true },
+  { id: "saas-2", comingSoon: true },
+  { id: "saas-3", comingSoon: true },
 ];

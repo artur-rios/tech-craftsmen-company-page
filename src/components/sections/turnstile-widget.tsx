@@ -8,6 +8,7 @@ interface TurnstileApi {
     container: HTMLElement,
     options: {
       sitekey: string;
+      language: string;
       callback: (token: string) => void;
       "expired-callback": () => void;
       "error-callback": () => void;
@@ -25,6 +26,8 @@ declare global {
 
 interface TurnstileWidgetProps {
   siteKey: string;
+  /** The page's language ("en", "pt-br"), for the widget's own text. */
+  language: string;
   onToken: (token: string) => void;
   /** Turnstile could not load or run, so a token may never come. */
   onFailure: () => void;
@@ -34,6 +37,7 @@ interface TurnstileWidgetProps {
 
 export function TurnstileWidget({
   siteKey,
+  language,
   onToken,
   onFailure,
   resetKey,
@@ -57,6 +61,7 @@ export function TurnstileWidget({
     const turnstile = window.turnstile;
     const id = turnstile.render(container.current, {
       sitekey: siteKey,
+      language,
       callback: (token) => latestOnToken.current(token),
       "expired-callback": () => latestOnToken.current(""),
       "error-callback": () => {
@@ -71,7 +76,7 @@ export function TurnstileWidget({
       turnstile.remove(id);
       widgetId.current = null;
     };
-  }, [ready, siteKey]);
+  }, [ready, siteKey, language]);
 
   useEffect(() => {
     if (resetKey > 0 && widgetId.current) {
