@@ -14,10 +14,10 @@
 checks:
   lint:                                  # npm ci, then the package's lint script (ESLint, eslint.config.mjs)
     # The Node of the Dockerfile's build stage.
-    image: node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+    image: node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f
     run: sh ci/lint.sh
 
   build:                                 # the Dockerfile builds, as a deploy builds it (build only: no push, no run)
-    image: docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25
+    image: docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
     run: sh ci/build.sh
     docker: true                         # docker build, on the CI engine
